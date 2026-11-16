@@ -150,7 +150,7 @@ dork-scraper -d 'site:example.com login' -e duckduckgo --include-domain '*.examp
 # route everything through Burp / a proxy
 dork-scraper -d 'ext:env DB_PASSWORD' --proxy http://127.0.0.1:8080
 
-# use a real Chrome browser when an engine blocks HTTP requests
+# use a real Chrome browser (availability still depends on the provider)
 dork-scraper -d 'inurl:admin' --selenium
 
 # clean an existing URL list (replaces the old split.py + clean-urls.py)
@@ -165,7 +165,7 @@ dork-scraper --clean-file old_urls.txt --drop-static --unique domain -o clean.tx
 |------|-------------|
 | `-d, --dork` | A dork query (repeatable) |
 | `-D, --dork-file` | File with one dork per line (`#` = comment) |
-| `-e, --engine` | `google` \| `bing` \| `duckduckgo` \| `yahoo` \| `brave` \| `serpapi_google` (default `google`) |
+| `-e, --engine` | `bing` \| `bing_rss` \| `brave` \| `duckduckgo` \| `google` \| `searxng` \| `serpapi_duckduckgo` \| `serpapi_google` \| `yahoo` (CLI default `google`; web default `bing_rss`) |
 | `-p, --pages` | Result pages per dork (default `1`) |
 | `-o, --output` | Output file (default `urls.txt`) |
 | `-f, --format` | `txt` \| `json` \| `csv` |
